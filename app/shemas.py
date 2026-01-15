@@ -25,7 +25,7 @@ class VideoPost(BaseModel):
 
     @validator('camera_number')
     def positive_camera(cls, number):
-        if number >= 0:
+        if number <= 0:
             raise ValueError('camera_number должен быть положительным')
         return number
 
